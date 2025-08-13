@@ -1,0 +1,123 @@
+      
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self' './find.js'; style-src 'self' 'unsafe-inline'">
+    <title>나만의 브라우저</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 좌측 사이드바 -->
+    <div id="sidebar">
+        <button id="history-button" class="sidebar-button" title="방문 기록">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89l.07.14L9 12H6a7 7 0 0 1 7-7a7 7 0 0 1 7 7a7 7 0 0 1-7 7v2a9 9 0 0 0 9-9a9 9 0 0 0-9-9zm-1 5v5l4.25 2.52l.75-1.23l-3.5-2.08V8H12z"/></svg>
+        </button>
+        <!-- [추가] 다운로드 버튼 -->
+        <button id="downloads-button" class="sidebar-button" title="다운로드">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M5 20h14v-2H5v2zm14-9h-4V3H9v8H5l7 7l7-7z"/></svg>
+        </button>
+        <button id="settings-button" class="sidebar-button" title="설정">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49 1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5s-1.57 3.5-3.5 3.5z"/></svg>
+        </button>
+    </div>
+
+    <!-- 페이지 내 검색(Find in page) UI (기본 숨김) -->
+    <div id="find-box" class="hidden">
+        <input type="text" id="find-input" placeholder="페이지 내 검색">
+        <span id="find-matches"></span>
+        <div id="find-buttons">
+            <button id="find-prev" title="이전"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
+            <button id="find-next" title="다음"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+        </div>
+        <button id="find-close" title="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/></svg></button>
+    </div>
+
+    <!-- 메인 콘텐츠 영역 (툴바 + 웹뷰) -->
+    <div id="main-content">
+        <!-- 상단 UI 전체를 묶는 컨테이너 -->
+        <div id="top-ui-container">
+            <!-- 탭과 창 제어 버튼이 있는 커스텀 타이틀 바 -->
+            <div id="title-bar">
+                <div id="tabs-list"></div>
+                <button id="add-tab-button" title="새 탭">+</button>
+                <div id="window-controls">
+                    <button id="minimize-button" title="최소화">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20 14H4v-4h16v4z"/></svg>
+                    </button>
+                    <button id="maximize-button" title="최대화">
+                        <svg class="maximize-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4V4zm2 2v12h12V6H6z"/></svg>
+                        <svg class="restore-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M2 12h8v8H2v-8zm2-2V2h8v8H4zm2-2h4V4H6v4zm8 8h4v-4h-4v4z"/></svg>
+                    </button>
+                    <button id="close-button" title="닫기">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- 주소창이 있는 툴바 -->
+            <div id="toolbar">
+                <div id="nav-buttons">
+                    <button id="back-button" title="뒤로"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+                    <button id="forward-button" title="앞으로"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+                    <button id="refresh-button" title="새로고침"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+                </div>
+                <div id="url-container">
+                    <input type="text" id="url-input" placeholder="검색 또는 주소 입력" autocomplete="off">
+                    <button id="bookmark-button" title="북마크에 추가/삭제">
+                        <!-- SVG 아이콘은 renderer.js에서 동적으로 채워집니다 -->
+                    </button>
+                </div>
+            </div>
+            <!-- 북마크 바 -->
+            <div id="bookmarks-bar"></div>
+        </div>
+    </div>
+    
+    <!-- 다운로드 바 (기본적으로는 숨겨져 있음) -->
+    <div id="downloads-bar" class="hidden"></div>
+    
+    <!-- 재사용을 위한 템플릿들 -->
+
+    <!-- 탭 템플릿 -->
+    <template id="tab-template">
+        <div class="tab" draggable="true"> <!-- draggable 속성 추가 -->
+            <img class="tab-favicon" src="">
+            <div class="tab-audio-icon hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </div>
+            <span class="tab-title"></span>
+            <button class="tab-close-button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/></svg></button>
+        </div>
+    </template>
+
+    <!-- 북마크 아이템 템플릿 -->
+    <template id="bookmark-item-template">
+        <div class="bookmark-item" tabindex="0">
+            <span class="bookmark-title"></span>
+        </div>
+    </template>
+
+    <!-- 다운로드 아이템 템플릿 -->
+    <template id="download-item-template">
+        <div class="download-item">
+            <img class="download-icon" src="">
+            <div class="download-info">
+                <div class="download-filename"></div>
+                <div class="download-progress-bar">
+                    <div class="download-progress"></div>
+                </div>
+                <div class="download-status"></div>
+            </div>
+            <div class="download-actions">
+                <!-- 버튼들은 renderer.js에서 동적으로 추가됩니다 -->
+            </div>
+        </div>
+    </template>
+
+    <!-- UI 로직을 담은 스크립트 -->
+    <script src="./renderer.js"></script>
+    <script src="./find.js"></script> <!-- 페이지 내 검색 스크립트 추가 -->
+</body>
+</html>
+
+    

@@ -1,0 +1,170 @@
+/* --- 기본 및 전체 레이아웃 --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #ffffff; /* 페이지 배경을 흰색으로 변경 */
+    color: #1f2937;
+    margin: 0;
+    padding: 20px; /* 콘텐츠 영역에 패딩 추가 */
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* --- 헤더 --- */
+.page-header {
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* --- 설정 컨테이너 및 섹션 --- */
+.settings-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    /* 그림자 효과는 페이지 배경이 흰색이므로 제거해도 무방 */
+    padding: 8px 24px 24px;
+}
+
+.settings-section {
+    margin-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 24px;
+}
+
+.settings-section:first-child {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 16px;
+}
+
+.settings-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* --- 개별 설정 항목 --- */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.setting-item label,
+.setting-item p {
+    font-size: 14px;
+    color: #374151;
+    margin: 0;
+}
+
+/* --- 폼 요소 스타일 --- */
+select,
+input[type="radio"],
+input[type="checkbox"] {
+    font-family: inherit;
+}
+
+select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background-color: #f9fafb;
+    font-size: 14px;
+    min-width: 200px;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.radio-group div {
+    display: flex;
+    align-items: center;
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 8px;
+}
+
+/* 토글 스위치 (체크박스) 스타일 */
+.toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #d1d5db;
+    outline: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.toggle-switch:checked {
+    background: #3b82f6;
+}
+
+.toggle-switch::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    top: 2px;
+    left: 2px;
+    transition: left 0.3s;
+}
+
+.toggle-switch:checked::before {
+    left: 22px;
+}
+
+/* [추가] 다운로드 경로 설정 스타일 */
+.path-setting {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#download-path-display {
+    font-size: 14px;
+    color: #4b5563;
+    background-color: #f9fafb;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.action-button {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.action-button:hover {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+}

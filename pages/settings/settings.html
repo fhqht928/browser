@@ -1,0 +1,77 @@
+      
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+    <title>설정</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>설정</h1>
+        </header>
+
+        <main class="settings-container">
+            <!-- 검색 설정 -->
+            <section class="settings-section">
+                <h2>검색</h2>
+                <div class="setting-item">
+                    <label for="search-engine-select">주소창에서 사용할 검색 엔진</label>
+                    <select id="search-engine-select">
+                        <option value="https://www.google.com/search?q=">Google</option>
+                        <option value="https://search.naver.com/search.naver?query=">Naver</option>
+                        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+                        <option value="https://www.bing.com/search?q=">Bing</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- 시작 그룹 -->
+            <section class="settings-section">
+                <h2>시작 그룹</h2>
+                <div class="setting-item">
+                    <p>브라우저를 시작할 때</p>
+                    <div class="radio-group">
+                        <div>
+                            <input type="radio" id="startup-new-tab" name="startup" value="new-tab">
+                            <label for="startup-new-tab">새 탭 페이지 열기</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="startup-restore-session" name="startup" value="restore-session">
+                            <label for="startup-restore-session">중단한 위치에서 계속하기</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- [추가] 다운로드 섹션 -->
+            <section class="settings-section">
+                <h2>다운로드</h2>
+                <div class="setting-item">
+                    <label>파일을 저장할 위치</label>
+                    <div class="path-setting">
+                        <span id="download-path-display"></span>
+                        <button id="change-download-path-button" class="action-button">변경</button>
+                    </div>
+                </div>
+            </section>
+
+             <!-- 개인정보 보호 및 보안 -->
+             <section class="settings-section">
+                <h2>개인정보 보호 및 보안</h2>
+                <div class="setting-item">
+                    <label for="clear-history-on-close">브라우저 종료 시 인터넷 사용 기록 삭제</label>
+                    <input type="checkbox" id="clear-history-on-close" class="toggle-switch">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
+
+    

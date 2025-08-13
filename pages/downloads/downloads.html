@@ -1,0 +1,31 @@
+      
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+    <title>다운로드 기록</title>
+    <link rel="stylesheet" href="downloads.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>다운로드</h1>
+            <button id="clear-downloads-button" class="danger-button">기록 지우기</button>
+        </header>
+
+        <main id="downloads-list-container">
+            <!-- 다운로드 기록 항목이 여기에 동적으로 추가됩니다. -->
+        </main>
+
+        <div id="no-downloads-message" class="hidden">
+            <p>다운로드 기록이 없습니다.</p>
+        </div>
+    </div>
+
+    <script src="downloads.js"></script>
+</body>
+</html>
+
+    
